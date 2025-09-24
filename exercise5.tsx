@@ -1,25 +1,36 @@
-import React from 'react';
-import {View, Text, StyleSheet, ScrollView} from 'react-native';
-import TextInput from './components/TextInput';
+import React, {useState} from 'react';
+import {StyleSheet, Text, View} from 'react-native';
 import Button from './components/Button';
-import Title from './components/Title';
+import TextInput from './components/TextInput';
 
 const Login = () => {
+  // let title = 'Welcome !!!'; //Deklarasi variabel biasa
+  const [title, setTitle] = useState('Welcome'); //Varible state
+  const [username, setUsername] = useState('');
+  const onSignIn = () => {
+    // title = 'Selamat Datang';
+    setTitle(`Selamat Datang klaudius ${username}`);
+    console.log(title);
+  };
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Title>Welcome</Title>
-      <TextInput placeholder="Masukan username anda" label="Username" />
+    <View style={styles.container}>
+      <Text style={styles.title}>{title}</Text>
+      <TextInput
+        placeholder="Masukan username anda"
+        label="Username"
+        onChangeText={event => setUsername(event)}
+      />
       <TextInput
         placeholder="Masukan password anda"
         label="Password"
         secureTextEntry={true}
       />
-      <Button label="Sign In" color="orange" colorText="white" />
-      <Button label="Sign in Google" color="red" colorText="white" />
-      <Button label="Sign in Facebook" color="blue" colorText="white" />
-      <Button label="Sign in Apple" color="black" colorText="white" />
-      <Button label="Create New Account" color="gray" colorText="white" />
-    </ScrollView>
+      <Button label="Sign In " color="orange" onPress={onSignIn} />
+      <Button label="Sign In Google" color="red" colorText="#ffffff" />
+      <Button label="Sign In Facebook" color="blue" colorText="#ffffff" />
+      <Button label="Sign In Apple" color="black" colorText="#ffffff" />
+      <Button label="Create New Account" color="#797171" colorText="#ffffff" />
+    </View>
   );
 };
 
@@ -30,7 +41,6 @@ const styles = StyleSheet.create({
     paddingTop: 60,
     paddingHorizontal: 30,
     backgroundColor: '#fff',
-    flexGrow: 1,
   },
   title: {
     fontSize: 28,
